@@ -5,7 +5,10 @@ from math import fsum
 from statistics import mean
 from typing import Literal
 
-from .usage_data import Dataset, UsageRow
+if __package__:
+    from .usage_data import Dataset, UsageRow
+else:
+    from usage_data import Dataset, UsageRow
 
 Sort = Literal["error_rate", "p95_ms", "cost_usd"]
 
