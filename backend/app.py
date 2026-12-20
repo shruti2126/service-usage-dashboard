@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 
-# Local Uvicorn imports backend.app, while Vercel loads app.py from the service root.
+# Vercel loads app.py directly from the backend service root.
 if __package__:
     from .dashboard import Dashboard, Sort, build_dashboard
     from .usage_data import load_usage
