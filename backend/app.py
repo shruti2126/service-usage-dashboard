@@ -4,8 +4,13 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 
-from .dashboard import Dashboard, Sort, build_dashboard
-from .usage_data import load_usage
+# Vercel loads app.py directly from the backend service root.
+if __package__:
+    from .dashboard import Dashboard, Sort, build_dashboard
+    from .usage_data import load_usage
+else:
+    from dashboard import Dashboard, Sort, build_dashboard
+    from usage_data import load_usage
 
 DATA_PATH = Path(__file__).with_name("service-usage.json")
 
